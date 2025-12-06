@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem
+                id="menu_payment_request"
+                name="Payment Requests"
+                parent="purchase.menu_procurement_management"
+                action="action_payment_request"/>
+    </data>
+</odoo>

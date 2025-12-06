@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="view_payment_request_form" model="ir.ui.view">
+        <field name="name">payment.request.form</field>
+        <field name="model">payment.request</field>
+        <field name="arch" type="xml">
+            <form string="Payment Requests">
+
+                <header>
+                    <button string="Draft" type="object" name="action_reset_draft" states="confirm"
+                            class="btn-secondary"/>
+                    <button string="Approve" type="object" name="action_approve" states="draft" class="btn-primary"/>
+                    <button string="Cancel" type="object" name="action_cancel" states="draft" class="btn-secondary"/>
+                    <button string="Register Payment" type="object" name="action_register_payment"
+                            states="approved, draft" class="btn-primary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,confirm"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_open_payment" type="object" class="oe_stat_button" icon="fa-bars" attrs="{'invisible':[('is_payment','==',False)]}" >
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Payment</span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="po_id"/>
+                            <field name="vendor_id"/>
+                            <field name="amount"/>
+                            <field name="is_payment"/>
+                        </group>
+
+                        <group>
+                            <field name="payment_term_id"/>
+                            <field name="analytic_distribution" widget="analytic_distribution"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+    <record id="view_payment_request_tree" model="ir.ui.view">
+        <field name="name">payment.request.tree</field>
+        <field name="model">payment.request</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="po_id"/>
+                <field name="vendor_id"/>
+                <field name="amount"/>
+                <field name="analytic_distribution" widget="analytic_distribution"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_payment_request" model="ir.actions.act_window">
+        <field name="name">Payment Requests</field>
+        <field name="res_model">payment.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+</odoo>
